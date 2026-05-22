@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+
+<style>
+    .empty, .vertical, .horizontal {
+    display: none;
+}
+@media (max-width:360px){
+    .empty { display: flex; justify-content:center; }
+    .vertical { display: none; }
+    .horizontal { display: none; }
+}
+@media (min-width:361px) and (max-width:540px){
+    .empty { display: none; }
+    .vertical { display: flex; justify-content: center; }
+    .horizontal { display: none; }
+}
+@media (min-width:541px){
+    .empty { display: none; }
+    .vertical { display: none; }
+    .horizontal { display: flex; justify-content: center; }
+}
+
+body {
+    margin: 0;
+    padding: 40px 0;
+    background: #e9e9e9;
+    font-family: Arial;
+}
+
+.calculator {
+    background: #f3f3f3;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+         table {
+            border-collapse: separate;
+            background: #eee;
+            border-spacing: 8px;
+            padding: 10px;
+         }
+
+         td {
+            border: 1px solid #ccc;
+            width: 60px;
+            height: 60px;
+            text-align: center;
+         }
+
+         .display {
+            display:block;
+            text-align: right;
+            font-size: 26px;
+            padding: 12px;
+            background: white;
+            border: 1px solid #bbb;
+         }
+
+         button {
+            width: 60px;
+            height: 60px;
+            border: none;
+            font-size: 18px;
+            background: #ddd;
+            cursor: pointer;
+            border-radius: 4px;
+         }
+
+         button:hover {
+            background: #ccc;
+         }
+
+         .operator button {
+            background: #ffc107;
+         }
+
+         .footer {
+            text-align: center;
+            margin-top: 10px;
+         }
+
+         .link {
+            color: blue;
+            text-decoration: underline;
+            margin: 5px 0;
+         }
+
+         body {
+            margin: 0;
+            padding: 40px 0;
+            background: #f5f5f5;
+         }
+
+         .info {
+            font-size: 13px;
+    
+         }
+
+</style>
+</head>
+     </style>
+    </head>
+    <body>
+        <div class="empty"><p>표시할수 없음.</p></div>
+
+        <!--세로-->
+        <div class="vertical">
+            <div class="calculator">
+        <table>
+            <tr><td colspan="4"><span class="display" id ="display1">30</span></td></tr>
+
+            <tr>
+                <td><button id="btnBack">← </button></td>
+                <td><button id="btnInv">1/x</button></td>
+                <td><button id="btnFact">n!</button></td>
+                <td><button id="btnLog">log</button></td>
+            </tr>
+
+            <tr>
+                <td><button id="btnCE">CE</button></td>
+                <td><button id="btnSqrt">√x</button></td>
+                <td><button id="btnPercent">%</button></td>
+                <td class="operator"><button id="btnDivide">÷</button></td>
+            </tr>
+
+            <tr>
+                <td><button id="btn7">7</button></td>
+                <td><button id="btn8">8</button></td>
+                <td><button id="btn9">9</button></td>
+                <td class="operator"><button id="btnMultiply">x</button></td>
+            </tr>
+
+            <tr>
+                <td><button id="btn4">4</button></td>
+                <td><button id="btn5">5</button></td>
+                <td><button id="btn6">6</button></td>
+                <td class="operator"><button id="btnMinus">-</button></td>
+            </tr>
+
+            <tr>
+                <td><button id="btn1">1</button></td>
+                <td><button id="btn2">2</button></td>
+                <td><button id="btn3">3</button></td>
+                <td class="operator"><button id="btnPlus">+</button></td>
+            </tr>
+
+            <tr>
+                <td><button id="btn0">0</button></td>
+                <td><button id="btnDot">.</button></td>
+                <td><button id="btnSign">+/-</button></td>
+                <td class="operator"><button id="btnEqual">=</button></td>
+            </tr>
+
+            <tr>
+                <td><button id="btnPie">π </button></td>
+                <td><button id="btnSquare">x²</button></td>
+                <td><button id="btnR2">R2</button></td>
+                <td><button id="btnR0">R0</button></td>
+            </tr>
+
+        </table>
+         <div class="footer">
+            <p class="link">Get a Widget for this Calculator</p>
+            <p class="info">20253461 김성연</p>
+        </div>
+        </div>
+        </div>
+        
+        <!--가로-->
+        <div class="horizontal">
+            <div class="calculator">
+            <table>
+                <tr><td colspan="7"><span class="display" id="display2">30</span></td></tr>
+                
+                <tr>
+                    <td><button id="btnBack">← </button></td>
+                    <td><button id="btnInv">1/x</button></td>
+                    <td><button id="btn7">7</button></td>
+                    <td><button id="btn8">8</button></td>
+                    <td><button id="btn9">9</button></td>
+                    <td class="operator"><button id="btnDivide">÷</button></td>
+                    <td><button id="btnR2">R2</button></td>
+                </tr>
+
+                 <tr>
+                    <td><button id="btnFact">n!</button></td>
+                    <td><button id="btnLog">log</button></td>
+                    <td><button id="btn4">4</button></td>
+                    <td><button id="btn5">5</button></td>
+                    <td><button id="btn6">6</button></td>
+                    <td class="operator"><button id="btnMultiply">x</button></td>
+                    <td><button id="btnR0">R0</button></td>
+                </tr>
+
+                 <tr>
+                    <td><button id="btnPie">π </button></td>
+                    <td><button id="btnSquare">x²</button></td>
+                    <td><button id="btn1">1</button></td>
+                    <td><button id="btn2">2</button></td>
+                    <td><button id="btn3">3</button></td>
+                    <td class="operator"><button id="btnMinus">-</button></td>
+                    <td><button id="btnCE">CE</button></td>
+                </tr>
+
+                <tr>
+                    <td><button id="btnSqrt">√x</button></td>
+                    <td><button id="btnPercent">%</button></td>
+                    <td><button id="btn0">0</button></td>
+                    <td><button id="btnDot">.</button></td>
+                    <td><button id="btnSign">+/- </button></td>
+                    <td class="operator"><button id="btnPlus">+</button></td>
+                    <td class="operator"><button id="btnEqual">=</button></td>
+                </tr>
+            </table>
+             <div class="footer">
+            <p class="link">Get a Widget for this Calculator</p>
+            <p class="info">20253641 김성연</p>
+        </div>
+        </div>
+        </div>
+    <script>
+    let curValue = 0;
+    let operator = "";
+    let waiting = false;
+    let memory = 0;
+
+  
+function getDisplay() {
+    const v = document.querySelector(".vertical");
+    if (v && v.offsetParent !== null) {
+        return document.getElementById("display1");
+    }
+    return document.getElementById("display2");
+}
+
+
+function getValue() {
+    return parseFloat(getDisplay().innerHTML);
+}
+
+
+function setDisplay(val) {
+    getDisplay().innerHTML = val;
+}
+
+
+function numberButton(num) {
+    let display = getDisplay();
+
+    if (display.innerHTML === "0" || waiting) {
+        display.innerHTML = num;
+        waiting = false;
+    } else {
+        display.innerHTML += num;
+    }
+}
+
+
+function plusButton() {
+    curValue = getValue();
+    operator = "+";
+    waiting = true;
+}
+
+function minusButton() {
+    curValue = getValue();
+    operator = "-";
+    waiting = true;
+}
+
+function multiplyButton() {
+    curValue = getValue();
+    operator = "*";
+    waiting = true;
+}
+
+function divideButton() {
+    curValue = getValue();
+    operator = "/";
+    waiting = true;
+}
+
+
+function equalButton() {
+    let value = getValue();
+
+    if (operator === "+") curValue += value;
+    else if (operator === "-") curValue -= value;
+    else if (operator === "*") curValue *= value;
+    else if (operator === "/") curValue /= value;
+
+    setDisplay(curValue);
+    waiting = true;
+}
+
+function clearEntry() {
+    setDisplay("0");
+    curValue = 0;
+    operator = "";
+    waiting = false;
+}
+
+
+function sqrtButton() {
+    setDisplay(Math.sqrt(getValue()));
+    waiting = true;
+}
+
+function squareButton() {
+    setDisplay(getValue() * getValue());
+    waiting = true;
+}
+
+function percentButton() {
+    setDisplay(getValue() / 100);
+}
+
+function signButton() {
+    setDisplay(getValue() * -1);
+}
+
+function piButton() {
+    setDisplay(Math.PI);
+    waiting = true;
+}
+
+
+function round0Button() {
+    let v = parseFloat(getDisplay().innerHTML);
+    if (!isNaN(v)) {
+        setDisplay(String(Math.round(v)));
+        waiting = true;
+    }
+}
+
+function round2Button() {
+    let v = parseFloat(getDisplay().innerHTML);
+    if (!isNaN(v)) {
+        setDisplay(v.toFixed(2)); 
+        waiting = true;
+    }
+}
+
+// 숫자 버튼 
+for (let i = 0; i <= 9; i++) {
+    document.querySelectorAll("#btn" + i).forEach(btn => {
+        btn.addEventListener("click", function() {
+            numberButton(i);
+        });
+    });
+}
+
+// ← (백스페이스)
+function backspace() {
+    let str = getDisplay().innerHTML;
+    str = str.slice(0, -1);
+    if (str === "") str = "0";
+    setDisplay(str);
+}
+
+// 1/x
+function inverseButton() {
+    setDisplay(1 / getValue());
+    waiting = true;
+}
+
+// n!
+function factorialButton() {
+    let n = parseInt(getValue());
+    let result = 1;
+    for (let i = 1; i <= n; i++) {
+        result *= i;
+    }
+    setDisplay(result);
+    waiting = true;
+}
+
+// log
+function logButton() {
+    setDisplay(Math.log10(getValue()));
+    waiting = true;
+}
+
+
+document.querySelectorAll("#btnDot").forEach(btn => {
+    btn.addEventListener("click", () => numberButton('.'));
+});
+
+
+document.querySelectorAll("#btnPlus").forEach(btn => {
+    btn.addEventListener("click", plusButton);
+});
+
+document.querySelectorAll("#btnMinus").forEach(btn => {
+    btn.addEventListener("click", minusButton);
+});
+
+document.querySelectorAll("#btnMultiply").forEach(btn => {
+    btn.addEventListener("click", multiplyButton);
+});
+
+document.querySelectorAll("#btnDivide").forEach(btn => {
+    btn.addEventListener("click", divideButton);
+});
+
+document.querySelectorAll("#btnEqual").forEach(btn => {
+    btn.addEventListener("click", equalButton);
+});
+
+document.querySelectorAll("#btnCE").forEach(btn => {
+    btn.addEventListener("click", clearEntry);
+});
+
+document.querySelectorAll("#btnSqrt").forEach(btn => {
+    btn.addEventListener("click", sqrtButton);
+});
+
+document.querySelectorAll("#btnPercent").forEach(btn => {
+    btn.addEventListener("click", percentButton);
+});
+
+document.querySelectorAll("#btnSign").forEach(btn => {
+    btn.addEventListener("click", signButton);
+});
+
+document.querySelectorAll("#btnPie").forEach(btn => {
+    btn.addEventListener("click", piButton);
+});
+
+document.querySelectorAll("#btnSquare").forEach(btn => {
+    btn.addEventListener("click", squareButton);
+});
+
+document.querySelectorAll("#btnR0").forEach(btn => {
+    btn.addEventListener("click", round0Button);
+});
+
+document.querySelectorAll("#btnR2").forEach(btn => {
+    btn.addEventListener("click", round2Button);
+});
+
+document.querySelectorAll("#btnBack").forEach(btn => {
+    btn.addEventListener("click", backspace);
+});
+
+document.querySelectorAll("#btnInv").forEach(btn => {
+    btn.addEventListener("click", inverseButton);
+});
+
+document.querySelectorAll("#btnFact").forEach(btn => {
+    btn.addEventListener("click", factorialButton);
+});
+
+document.querySelectorAll("#btnLog").forEach(btn => {
+    btn.addEventListener("click", logButton);
+});
+    </script>
+
+<table style="width:100%">
+  <tr>
+    <th><b>버튼</b></th>
+    <th><b>기능 설명</b></th>
+    <th><b>예시</b></th>
+  </tr>
+  <tr>
+    <td>←</td>
+    <td>백스페이스 기능으로 내가 입력한 값의 마지막 한 자리를<br>삭제해주는 기능을 한다.</td>
+    <td>123 -> ←(backspace) -> 12</td>
+  </tr>
+
+<tr>
+    <td>1/x</td>
+    <td>역수버튼으로 현재 내가 입력한 값의<br>역수를 계산해주는 기능을 한다.(1/현재값)</td>
+    <td>2 -> 1/x -> 0.5</td>
+  </tr>
+ 
+<tr>
+    <td>n!</td>
+    <td><br>팩토리얼 버튼으로 1부터 현재 내가 입력한 숫자까지  <br> 전부를 곱해주는 기능을 한다.</td>
+    <td>5 -> n1 -> 120</td>
+  </tr>
+
+<tr>
+    <td>log</td>
+    <td><br>로그 버튼으로 내가 입력한 값의 <br> 밑이 10인 로그 값을 계산해주는 기능을 한다.</td>
+    <td>100 -> log ->  2</td>
+  </tr>
+</table>
+
+    </body>
+    </html>
